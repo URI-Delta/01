@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="text-center mb-4">About Us</h1>
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0 p-4">
+                <h4 class="fw-bold mb-3">🎓 Welcome to Our College Finder</h4>
+                <p>
+                    We are dedicated to helping students find the right colleges and schools 
+                    based on their interests, marks, and preferences. 
+                    Our platform makes it easy to explore, compare, and save institutions 
+                    so you can make informed decisions about your future. 
+                </p>
+                <p>
+                    Whether you’re looking for the best courses, affordable fees, or 
+                    highly-rated colleges in your city, we’ve got you covered. 
+                    Our goal is to simplify your journey to higher education. 
+                </p>
+                <h5 class="fw-bold mt-4">🌟 Our Mission</h5>
+                <p>
+                    To empower students by providing transparent, reliable, and accessible 
+                    information about colleges and schools across the country. 
+                </p>
+                <div class="text-end mt-3">
+                    <a href="{% url 'college_list' %}" class="btn btn-primary">🔍 Explore Colleges</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

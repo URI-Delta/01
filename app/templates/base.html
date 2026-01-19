@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <title>
+    {% block title %}
+      Home
+      {% endblock %}
+    </title>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="{% url 'home' %}">Navbar</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="{% url 'college_list' %}">College</a>
+        </li>
+        {% if user.is_authenticated %}
+        <li class="nav-item">
+          <a href="{% url 'logout' %}" class="nav-link " aria-disabled="true">logout</a>
+        </li>
+        
+        {% else %}
+        <li class="nav-item">
+          <a href="{% url 'login' %}" class="nav-link " aria-disabled="true">Login</a>
+        </li>
+        <li class="nav-item">
+          <a href="{% url 'signup' %}" class="nav-link " aria-disabled="true">Signup</a>
+        </li>
+        
+        {% endif %}
+        <li class="nav-item">
+          <a class="nav-link" href={% url 'about' %}>About</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+{% block content %}
+<!-- Hero Section --> 
+<div class="bg-light py-5 text-center">
+    <div class="container">
+        <h1 class="display-4 fw-bold">🎓 Find Your Perfect College</h1>
+        <p class="lead text-muted mb-4">
+            Discover, compare, and save colleges that match your marks, preferences, and dreams.
+        </p>
+        <a href="{% url 'college_list' %}" class="btn btn-primary btn-lg px-4 me-2">Start Exploring</a>
+        <a href="{% url 'about' %}" class="btn btn-outline-dark btn-lg px-4">Learn More</a>
+    </div>
+</div> 
+
+<!-- Features Section -->
+<div class="container py-5">
+    <div class="row text-center g-4">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100 p-4">
+                <h2 class="fw-bold text-primary">🔍 Search</h2>
+                <p class="text-muted">Easily search colleges by name, city, course, rating, fees, and marks.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100 p-4">
+                <h2 class="fw-bold text-success">💾 Save</h2>
+                <p class="text-muted">Save your favorite colleges and access them anytime in one place.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100 p-4">
+                <h2 class="fw-bold text-warning">📊 Compare</h2>
+                <p class="text-muted">Compare ratings, fees, and eligibility to make smarter decisions.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA Section -->
+<div class="bg-primary text-white text-center py-5">
+    <div class="container">
+        <h2 class="fw-bold">Ready to start your journey?</h2>
+        <p class="mb-4">Explore colleges now and find the right fit for your future.</p>
+        <a href="{% url 'college_list' %}" class="btn btn-light btn-lg px-5">🚀 Get Started</a>
+    </div>
+</div>
+{% endblock %}
+
+  
+</body>
+</html>

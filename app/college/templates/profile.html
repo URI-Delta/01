@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="text-center mb-4">Your Saved Colleges</h1>
+
+    {% if saved_college %}
+    <div class="row g-4">
+        {% for saved in saved_college %}
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0">
+                {% if saved.college.IMG %}
+                <img src="{{ saved.college.IMG.url }}" class="card-img-top" alt="{{ saved.college.NAME }}" style="height: 200px; object-fit: cover;">
+                {% else %}
+                <img src="https://via.placeholder.com/400x200?text=No+Image" class="card-img-top" alt="No Image">
+                {% endif %}
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title fw-bold">{{ saved.college.NAME }}</h5>
+                    <p class="card-text"><strong>Course:</strong> {{ saved.college.COURSE }}</p>
+                    <p class="card-text"><strong>Rating:</strong> ⭐ {{ saved.college.RATING }}</p>
+                    <p class="card-text"><strong>City:</strong> {{ saved.college.CITY }}</p>
+                    <p class="card-text"><strong>Fees:</strong> ₹{{ saved.college.FEES }}</p>
+                     <p class="mb-1"><strong>Marks:</strong> {{ saved.college.MARKS|default:"N/A" }}</p>
+                    <p class="card-text">{{ saved.college.DESCRIPTION|truncatewords:20 }}</p>
+                    <div class="mt-auto text-end">
+                        <a href="{% url 'removed' saved.college.id %}" class="btn btn-outline-danger btn-sm">Remove</a>
+                    </div>
+                </div>
+            </div> 
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center text-muted">
+       
+        <p>You have not saved any colleges yet.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

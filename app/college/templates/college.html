@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="text-center mb-5">🎓 Colleges</h1>
+
+    <!-- Top Bar -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4>🔍 Search Colleges / Schools</h4>
+        <a class="btn btn-outline-primary" href="{% url 'profile' %}">👤 Profile</a>
+    </div>
+
+    <!-- Search & Filter Form -->
+    <form method="get" class="row g-3 mb-5">
+        <div class="col-md-3">
+            <input type="text" name="q" placeholder="Search by name..." 
+                   class="form-control" value="{{ request.GET.q }}">
+        </div>
+        <div class="col-md-2">
+            <select name="CITY" class="form-select">
+                <option value="">All Cities</option>
+                {% for val, label in city_choice %}
+                    <option value="{{ val }}" {% if request.GET.CITY == val %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select name="COURSE" class="form-select">
+                <option value="">All Courses</option>
+                {% for val, label in course_choice %}
+                    <option value="{{ val }}" {% if request.GET.COURSE == val %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select name="RATING" class="form-select">
+                <option value="">All Ratings</option>
+                {% for i in "12345" %}
+                    <option value="{{ i }}" {% if request.GET.RATING == i %}selected{% endif %}>{{ i }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2">
+            <input type="number" name="marks" placeholder="Enter Marks (0 - 100)" 
+                   class="form-control"  min="0" max="100" value="{{ request.GET.marks }}">
+        </div>
+        <div class="col-md-2">
+            <select name="sort" class="form-select">
+                <option value="">Sort By</option>
+                <option value="FEES_DESC" {% if request.GET.sort == 'FEES_DESC' %}selected{% endif %}>Fees High → Low</option>
+                <option value="FEES_ASC" {% if request.GET.sort == 'FEES_ASC' %}selected{% endif %}>Fees Low → High</option>
+                <option value="RATING_DESC" {% if request.GET.sort == 'RATING_DESC' %}selected{% endif %}>Rating High → Low</option>
+                <option value="RATING_ASC" {% if request.GET.sort == 'RATING_ASC' %}selected{% endif %}>Rating Low → High</option>
+                <option value="MARKS_DESC" {% if request.GET.sort == 'MARKS_DESC' %}selected{% endif %}>Marks High → Low</option>
+                <option value="MARKS_ASC" {% if request.GET.sort == 'MARKS_ASC' %}selected{% endif %}>Marks Low → High</option>
+            </select>
+        </div>
+        <div class="col-md-12 text-end">
+            <button class="btn btn-success px-4">Search</button>
+        </div>
+    </form>
+
+    <!-- College Cards -->
+    <div class="row g-4">
+        {% for col in colleges %}
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-0">
+                    {% if col.IMG %}
+                        <img src="{{ col.IMG.url }}" class="card-img-top" alt="{{ col.NAME }}" 
+                             style="height: 200px; object-fit: cover;">
+                    {% else %}
+                        <img src="https://via.placeholder.com/400x200?text=No+Image" class="card-img-top" alt="No Image">
+                    {% endif %}
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title fw-bold">{{ col.NAME }}</h5>
+                        <p class="mb-1"><strong>Course:</strong> {{ col.COURSE }}</p>
+                        <p class="mb-1"><strong>Rating:</strong> ⭐ {{ col.RATING }}</p>
+                        <p class="mb-1"><strong>City:</strong> {{ col.CITY }}</p>
+                        <p class="mb-1"><strong>Fees:</strong> ₹{{ col.FEES }}</p>
+                        <p class="mb-1"><strong>Marks:</strong> {{ col.MARKS|default:"N/A" }}</p>
+                        <p class="text-muted small">{{ col.DESCRIPTION|truncatewords:20 }}</p>
+                        <div class="mt-auto text-end">
+                            {% if col.id in saved_college_ids %}
+                                <a href="{% url 'removed' col.id %}" class="btn btn-success btn-sm">✅ Saved</a>
+                            {% else %}
+                                <a href="{% url 'saved' col.id %}" class="btn btn-primary btn-sm">💾 Save</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12 text-center text-muted">
+                <p>No colleges found.</p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
